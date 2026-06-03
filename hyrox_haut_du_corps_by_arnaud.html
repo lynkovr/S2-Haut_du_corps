@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>HYROX Haut du Corps by Arnaud</title>
+<style>
+:root{
+  --bg:#070707;
+  --card:#151515;
+  --card2:#202020;
+  --text:#ffffff;
+  --muted:#a8a8a8;
+  --accent:#f5d400;
+  --accent2:#d6ff00;
+  --danger:#ff5252;
+  --ok:#65ff8f;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial, Helvetica, sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+.screen{
+  min-height:100vh;
+  padding:22px 16px 32px;
+  max-width:820px;
+  margin:auto;
+}
+.hidden{display:none!important}
+h1{
+  font-size:2rem;
+  margin:0 0 6px;
+  line-height:1.05;
+}
+.accent{color:var(--accent)}
+.subtitle{
+  color:var(--muted);
+  font-size:1rem;
+  margin-bottom:18px;
+}
+.card{
+  background:var(--card);
+  border:1px solid #333;
+  border-radius:16px;
+  padding:16px;
+  margin:12px 0;
+}
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.badge{
+  display:inline-block;
+  background:var(--accent);
+  color:#000;
+  font-weight:900;
+  padding:5px 9px;
+  border-radius:999px;
+  font-size:.85rem;
+  margin-bottom:8px;
+}
+.block-title{
+  color:var(--accent);
+  font-weight:900;
+  font-size:1.1rem;
+  margin-bottom:8px;
+}
+ul{padding-left:20px;margin:8px 0}
+li{margin:6px 0;color:#ddd}
+button{
+  appearance:none;
+  border:0;
+  border-radius:14px;
+  padding:15px 18px;
+  font-size:1.05rem;
+  font-weight:900;
+  background:var(--accent);
+  color:#000;
+  margin:6px;
+  cursor:pointer;
+}
+button.secondary{background:#333;color:#fff}
+button.danger{background:var(--danger);color:#000}
+button.ok{background:var(--ok);color:#000}
+.buttons{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:4px;
+  margin-top:16px;
+}
+.current-block{
+  color:var(--accent2);
+  font-size:1.05rem;
+  font-weight:900;
+  margin-bottom:8px;
+}
+.exercise-name{
+  font-size:2.5rem;
+  font-weight:900;
+  line-height:1.02;
+  margin:12px 0;
+}
+.exercise-meta{
+  color:var(--muted);
+  font-size:1.2rem;
+  margin-bottom:10px;
+}
+.timer-main{
+  font-size:5rem;
+  line-height:1;
+  font-weight:900;
+  color:var(--accent);
+  text-align:center;
+  margin:18px 0 8px;
+}
+.timer-total{
+  text-align:center;
+  color:var(--muted);
+  font-size:1.1rem;
+}
+.tip{
+  font-size:1rem;
+  color:#eee;
+  line-height:1.45;
+}
+.progress-wrap{
+  margin:14px 0;
+  background:#222;
+  height:12px;
+  border-radius:999px;
+  overflow:hidden;
+}
+.progress-bar{
+  height:100%;
+  width:0%;
+  background:var(--accent2);
+}
+.next-box{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+.small-label{color:var(--muted);font-size:.85rem;text-transform:uppercase;letter-spacing:.05em}
+.big-value{font-weight:900;font-size:1.1rem;margin-top:3px}
+.stat-row{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  border-bottom:1px solid #333;
+  padding:9px 0;
+}
+.stat-row span:last-child{text-align:right;font-weight:700}
+textarea,input[type="number"]{
+  width:100%;
+  background:#111;
+  color:#fff;
+  border:1px solid #444;
+  border-radius:10px;
+  padding:10px;
+  font-size:1rem;
+}
+.rate-grid{
+  display:grid;
+  grid-template-columns:1fr 80px;
+  gap:10px;
+  align-items:center;
+  margin:10px 0;
+}
+.table{
+  width:100%;
+  border-collapse:collapse;
+  font-size:.92rem;
+}
+.table th,.table td{
+  border-bottom:1px solid #333;
+  padding:8px 4px;
+  text-align:left;
+}
+.table th{color:var(--accent)}
+.footer-note{
+  color:var(--muted);
+  font-size:.9rem;
+  text-align:center;
+  margin-top:16px;
+}
+</style>
+</head>
+<body>
+
+<section id="home" class="screen">
+  <h1>Séance HYROX<br><span class="accent">Haut du Corps</span> by Arnaud</h1>
+  <div class="subtitle">Lionel • Arnaud • Matthieu — chacun à son rythme</div>
+
+  <div class="card">
+    <div class="block-title">Objectif</div>
+    <ul>
+      <li>Améliorer l’endurance musculaire haut du corps.</li>
+      <li>Enchaîner course + exercices fonctionnels.</li>
+      <li>Rester régulier, propre techniquement, sans se cramer dès le début.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="block-title">Déroulé complet</div>
+    <p><strong>Échauffement</strong> : 500 m run, 500 m SkiErg, 500 m rameur, 10 pompes, 10 squats.</p>
+    <p><strong>Bloc 1</strong> : 400 m run + 20 KB swing 20 kg / 400 m run + 20 thrusters 20 kg / 400 m run + 10 burpee thrusters 10 kg.</p>
+    <p><strong>Bloc 2</strong> : 400 m run + 20 pompes / 400 m run + 20 burpees plate / 400 m run + 60 mountain climbers.</p>
+    <p><strong>Bloc 3</strong> : 400 m run + 20 wall balls 9 kg / 400 m run + 15 HRPU / 400 m run + 60 tap shoulders.</p>
+    <p><strong>Finisher</strong> : 30 squats gobelet 16 kg + 60 s gainage.</p>
+  </div>
+
+  <div class="card">
+    <div class="block-title">Comment utiliser l’app</div>
+    <ul>
+      <li>Appuie sur <strong>Démarrer</strong> pour lancer le chrono de séance.</li>
+      <li>Chaque exercice est chronométré librement.</li>
+      <li>Appuie sur <strong>Exercice suivant</strong> dès que tu as terminé.</li>
+      <li>Les stats de fin se remplissent automatiquement.</li>
+    </ul>
+  </div>
+
+  <div class="buttons">
+    <button onclick="startSession()">DÉMARRER LA SÉANCE</button>
+  </div>
+</section>
+
+<section id="workout" class="screen hidden">
+  <div class="current-block" id="currentBlock">Échauffement</div>
+  <div class="exercise-name" id="exerciseName">500 m Run</div>
+  <div class="exercise-meta" id="exerciseMeta">Étape 1 / 25</div>
+
+  <div class="card">
+    <div class="small-label">Conseil d’exécution</div>
+    <div class="tip" id="exerciseTip">Monte progressivement en température.</div>
+  </div>
+
+  <div class="timer-main" id="exerciseTimer">00:00</div>
+  <div class="timer-total" id="totalTimer">Total séance : 00:00</div>
+
+  <div class="progress-wrap"><div id="progressBar" class="progress-bar"></div></div>
+
+  <div class="next-box">
+    <div class="card">
+      <div class="small-label">Prochain exercice</div>
+      <div class="big-value" id="nextExercise">500 m SkiErg</div>
+    </div>
+    <div class="card">
+      <div class="small-label">Bloc suivant</div>
+      <div class="big-value" id="nextBlock">Échauffement</div>
+    </div>
+  </div>
+
+  <div class="buttons">
+    <button id="pauseBtn" onclick="togglePause()">PAUSE</button>
+    <button class="ok" onclick="nextStep()">EXERCICE SUIVANT</button>
+    <button class="secondary" onclick="skipBlock()">PASSER LE BLOC</button>
+    <button class="danger" onclick="finishSession()">TERMINER</button>
+  </div>
+</section>
+
+<section id="summary" class="screen hidden">
+  <h1>Bilan <span class="accent">séance</span></h1>
+  <div class="subtitle">HYROX Haut du Corps by Arnaud</div>
+
+  <div class="card">
+    <div class="block-title">Stats principales</div>
+    <div class="stat-row"><span>Durée totale</span><span id="sumTotal">00:00</span></div>
+    <div class="stat-row"><span>Distance run totale</span><span>4 500 m</span></div>
+    <div class="stat-row"><span>SkiErg</span><span>500 m</span></div>
+    <div class="stat-row"><span>Rameur</span><span>500 m</span></div>
+    <div class="stat-row"><span>Pompes totales</span><span>45 reps</span></div>
+    <div class="stat-row"><span>Burpees / variantes</span><span>30 reps</span></div>
+    <div class="stat-row"><span>Wall Balls</span><span>20 reps</span></div>
+    <div class="stat-row"><span>Gainage</span><span>60 sec</span></div>
+  </div>
+
+  <div class="card">
+    <div class="block-title">Temps par bloc</div>
+    <div id="blockStats"></div>
+  </div>
+
+  <div class="card">
+    <div class="block-title">Temps par exercice</div>
+    <table class="table">
+      <thead><tr><th>Bloc</th><th>Exercice</th><th>Temps</th></tr></thead>
+      <tbody id="exerciseStats"></tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="block-title">Ressenti</div>
+    <div class="rate-grid"><label>Cardio /10</label><input id="rateCardio" type="number" min="0" max="10" placeholder="__/10"></div>
+    <div class="rate-grid"><label>Jambes /10</label><input id="rateLegs" type="number" min="0" max="10" placeholder="__/10"></div>
+    <div class="rate-grid"><label>Haut du corps /10</label><input id="rateUpper" type="number" min="0" max="10" placeholder="__/10"></div>
+    <div class="rate-grid"><label>Fatigue générale /10</label><input id="rateFatigue" type="number" min="0" max="10" placeholder="__/10"></div>
+    <textarea id="notes" rows="4" placeholder="Notes : sensations, difficulté wall balls, dernier 400 m, point positif..."></textarea>
+  </div>
+
+  <div class="buttons">
+    <button onclick="copySummary()">COPIER LE BILAN</button>
+    <button class="secondary" onclick="restart()">RECOMMENCER</button>
+  </div>
+  <div class="footer-note" id="copyStatus"></div>
+</section>
+
+<script>
+const steps = [
+  {block:'Échauffement', name:'500 m Run', tip:'Monte progressivement en température. Garde une foulée souple.'},
+  {block:'Échauffement', name:'500 m SkiErg', tip:'Tirage long, gainage actif, sans monter trop haut en cardio.'},
+  {block:'Échauffement', name:'500 m Rameur', tip:'Pousse avec les jambes, puis tire avec les bras. Retour relâché.'},
+  {block:'Échauffement', name:'10 Pompes', tip:'Gainage solide, amplitude propre, aucune précipitation.'},
+  {block:'Échauffement', name:'10 Squats', tip:'Buste droit, talons au sol, amplitude confortable.'},
+
+  {block:'Bloc 1', name:'400 m Run', tip:'Allure active mais contrôlée. Ne pars pas trop fort.'},
+  {block:'Bloc 1', name:'20 Kettlebell Swing 20 kg', tip:'Propulsion par les hanches. Bras relâchés. Ne tire pas avec les épaules.'},
+  {block:'Bloc 1', name:'400 m Run', tip:'Repars propre après le swing. Respiration régulière.'},
+  {block:'Bloc 1', name:'20 Thrusters 20 kg', tip:'Squat complet. Utilise les jambes pour envoyer la charge au-dessus de la tête.'},
+  {block:'Bloc 1', name:'400 m Run', tip:'Reste stable. Objectif : régularité, pas sprint.'},
+  {block:'Bloc 1', name:'10 Burpee Thrusters 10 kg', tip:'Reste fluide, évite les temps morts, respire à chaque répétition.'},
+
+  {block:'Bloc 2', name:'400 m Run', tip:'Repars sans te crisper. Foulée légère.'},
+  {block:'Bloc 2', name:'20 Pompes', tip:'Poitrine proche du sol, gainage permanent, amplitude complète.'},
+  {block:'Bloc 2', name:'400 m Run', tip:'Contrôle cardio. Reste capable de parler par petites phrases.'},
+  {block:'Bloc 2', name:'20 Burpees Plate', tip:'Économie de mouvement. Saute juste ce qu’il faut. Cadence régulière.'},
+  {block:'Bloc 2', name:'400 m Run', tip:'Ne subis pas la transition. Relance progressivement.'},
+  {block:'Bloc 2', name:'60 Mountain Climbers', tip:'Épaules au-dessus des mains, bassin stable, cadence rapide mais contrôlée.'},
+
+  {block:'Bloc 3', name:'400 m Run', tip:'Début du dernier gros bloc. Reste propre.'},
+  {block:'Bloc 3', name:'20 Wall Balls 9 kg', tip:'Attrape haut, utilise les jambes avant les bras, respire sur le lancer.'},
+  {block:'Bloc 3', name:'400 m Run', tip:'Observe si les wall balls perturbent ton run. Reste relâché.'},
+  {block:'Bloc 3', name:'15 Pompes HRPU', tip:'Mains décollées à chaque rep. Gainage solide. Évite l’effet cobra.'},
+  {block:'Bloc 3', name:'400 m Run', tip:'Dernier 400 m : régulier, propre, sans explosion inutile.'},
+  {block:'Bloc 3', name:'60 Tap Shoulders', tip:'Bassin immobile, pieds légèrement écartés, mouvement contrôlé.'},
+
+  {block:'Finisher', name:'30 Squats Gobelet 16 kg', tip:'Buste droit, amplitude complète, respiration régulière.'},
+  {block:'Finisher', name:'60 s Gainage', tip:'Fessiers contractés, ventre serré, respiration lente.'}
+];
+
+let index = 0;
+let exerciseStart = null;
+let sessionStart = null;
+let paused = false;
+let pauseStarted = null;
+let totalPausedMs = 0;
+let exercisePausedMs = 0;
+let tick = null;
+const results = [];
+
+function $(id){return document.getElementById(id)}
+function fmt(ms){
+  const s = Math.max(0, Math.floor(ms/1000));
+  const m = Math.floor(s/60);
+  const r = s%60;
+  return String(m).padStart(2,'0') + ':' + String(r).padStart(2,'0');
+}
+function now(){return Date.now()}
+
+function startSession(){
+  $('home').classList.add('hidden');
+  $('workout').classList.remove('hidden');
+  sessionStart = now();
+  exerciseStart = now();
+  tick = setInterval(render, 300);
+  render();
+}
+
+function currentExerciseElapsed(){
+  if(!exerciseStart) return 0;
+  const ref = paused ? pauseStarted : now();
+  return ref - exerciseStart - exercisePausedMs;
+}
+function totalElapsed(){
+  if(!sessionStart) return 0;
+  const ref = paused ? pauseStarted : now();
+  return ref - sessionStart - totalPausedMs;
+}
+
+function render(){
+  const step = steps[index];
+  if(!step) return;
+  $('currentBlock').textContent = step.block;
+  $('exerciseName').textContent = step.name;
+  $('exerciseMeta').textContent = `Étape ${index+1} / ${steps.length}`;
+  $('exerciseTip').textContent = step.tip;
+  $('exerciseTimer').textContent = fmt(currentExerciseElapsed());
+  $('totalTimer').textContent = 'Total séance : ' + fmt(totalElapsed());
+  $('progressBar').style.width = ((index) / steps.length * 100) + '%';
+  const next = steps[index+1];
+  $('nextExercise').textContent = next ? next.name : 'Fin de séance';
+  $('nextBlock').textContent = next ? next.block : 'Bilan';
+  $('pauseBtn').textContent = paused ? 'REPRENDRE' : 'PAUSE';
+}
+
+function saveCurrentStep(){
+  const step = steps[index];
+  const elapsed = currentExerciseElapsed();
+  results.push({block:step.block, name:step.name, ms:elapsed});
+}
+
+function nextStep(){
+  if(paused) togglePause();
+  saveCurrentStep();
+  index++;
+  if(index >= steps.length){ finishSession(false); return; }
+  exerciseStart = now();
+  exercisePausedMs = 0;
+  render();
+}
+
+function skipBlock(){
+  const current = steps[index].block;
+  while(index < steps.length && steps[index].block === current){
+    results.push({block:steps[index].block, name:steps[index].name, ms:index === 0 ? currentExerciseElapsed() : 0, skipped:true});
+    index++;
+  }
+  if(index >= steps.length){ finishSession(false); return; }
+  exerciseStart = now();
+  exercisePausedMs = 0;
+  render();
+}
+
+function togglePause(){
+  if(!sessionStart) return;
+  if(!paused){
+    paused = true;
+    pauseStarted = now();
+  }else{
+    const p = now() - pauseStarted;
+    totalPausedMs += p;
+    exercisePausedMs += p;
+    paused = false;
+    pauseStarted = null;
+  }
+  render();
+}
+
+function finishSession(save=true){
+  if(paused) togglePause();
+  if(save && index < steps.length) saveCurrentStep();
+  clearInterval(tick);
+  $('workout').classList.add('hidden');
+  $('summary').classList.remove('hidden');
+  buildSummary();
+}
+
+function buildSummary(){
+  $('sumTotal').textContent = fmt(totalElapsed());
+  const blockTotals = {};
+  results.forEach(r=>{ blockTotals[r.block]=(blockTotals[r.block]||0)+r.ms; });
+  $('blockStats').innerHTML = Object.entries(blockTotals).map(([b,ms])=>
+    `<div class="stat-row"><span>${b}</span><span>${fmt(ms)}</span></div>`
+  ).join('');
+  $('exerciseStats').innerHTML = results.map(r=>
+    `<tr><td>${r.block}</td><td>${r.name}${r.skipped?' (passé)':''}</td><td>${fmt(r.ms)}</td></tr>`
+  ).join('');
+}
+
+function copySummary(){
+  const text = `BILAN — HYROX Haut du Corps by Arnaud\n`+
+`Participants : Lionel / Arnaud / Matthieu\n`+
+`Durée totale : ${$('sumTotal').textContent}\n\n`+
+`Ressenti :\n`+
+`Cardio : ${$('rateCardio').value || '__'}/10\n`+
+`Jambes : ${$('rateLegs').value || '__'}/10\n`+
+`Haut du corps : ${$('rateUpper').value || '__'}/10\n`+
+`Fatigue générale : ${$('rateFatigue').value || '__'}/10\n\n`+
+`Notes : ${$('notes').value || ''}\n\n`+
+`Temps par exercice :\n`+
+results.map(r=>`- ${r.block} — ${r.name} : ${fmt(r.ms)}${r.skipped?' (passé)':''}`).join('\n');
+
+  navigator.clipboard.writeText(text).then(()=>{
+    $('copyStatus').textContent = 'Bilan copié dans le presse-papiers.';
+  }).catch(()=>{
+    $('copyStatus').textContent = 'Copie impossible automatiquement. Sélectionne le texte manuellement.';
+    alert(text);
+  });
+}
+
+function restart(){
+  index=0; exerciseStart=null; sessionStart=null; paused=false; pauseStarted=null; totalPausedMs=0; exercisePausedMs=0; results.length=0;
+  clearInterval(tick);
+  $('summary').classList.add('hidden');
+  $('home').classList.remove('hidden');
+}
+</script>
+</body>
+</html>
